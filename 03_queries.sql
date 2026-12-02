@@ -1,7 +1,7 @@
--- Customer Churn & Revenue Analytics - SQL queries
+-- Telecom Subscription & Churn Tracking System - SQL queries
 -- Author: Thennarasu R
 -- Part 1: Basic to intermediate queries (Q1 - Q60)
--- Part 2: Churn & revenue analysis (Q61 - Q73)
+-- Part 2: Subscription, churn & revenue analysis (Q61 - Q73)
 
 USE project;
 
