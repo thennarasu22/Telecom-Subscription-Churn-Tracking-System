@@ -1,159 +1,159 @@
 # Telecom Subscription & Churn Tracking System
 
-## 📌 Project Overview
+## Project Overview
 
-This is a database project I built for a telecom-style subscription business, using MySQL and Python.
+This project is a telecom-style subscription management and churn analytics system built using MySQL and Python.
 
-The database has 20 tables covering customers, regions, plans, add-ons, subscriptions, usage, invoices, payments, support tickets, NPS feedback, marketing campaigns and churn events. I also drew an ER diagram to show how the tables are connected. A Python program connects to the MySQL database using SQLAlchemy and runs queries to produce reports and charts.
+The database contains 20 relational tables covering customers, regions, plans, add-ons, subscriptions, usage, invoices, payments, support tickets, NPS feedback, marketing campaigns and churn events.
 
----
+The project also includes a Python-based analytics dashboard built with Streamlit and Plotly. It connects to the MySQL database and presents business metrics, revenue trends, subscription analysis and customer churn insights through interactive charts.
 
-## 🎯 Project Objectives
+An ER diagram is included to explain the database structure and relationships.
+
+## Project Objectives
 
 - Design a normalized relational database for a subscription business.
-- Use primary keys, foreign keys and a junction table for many-to-many relationships.
-- Write SQL queries (joins, subqueries, CTEs, window functions) on a multi-table database.
+- Implement primary keys, foreign keys and many-to-many relationships.
+- Write SQL queries using joins, subqueries, CTEs and window functions.
 - Connect Python to MySQL using SQLAlchemy and PyMySQL.
-- Generate reports and charts from the database using Pandas, Matplotlib and Seaborn.
+- Perform data analysis using Pandas.
+- Build an interactive dashboard using Streamlit and Plotly.
+- Analyze customer churn, revenue and subscription performance.
 
----
+## Database Structure
 
-## 🗂️ Database Structure
-
-The project contains the following 20 tables:
+The project contains 20 tables:
 
 | # | Table | Purpose |
 |---|---|---|
-| 1 | `regions` | City, state and zone details |
-| 2 | `marketing_campaigns` | Campaign name, channel, start date and budget |
-| 3 | `plans` | Plan name, monthly price, data limit and tier |
-| 4 | `addons` | Add-on services and their monthly price |
-| 5 | `discounts` | Discount codes, percentage and validity dates |
-| 6 | `payment_methods` | Payment method names |
-| 7 | `ticket_categories` | Support ticket categories and priority level |
-| 8 | `cancellation_reasons` | Reasons for cancellation and their category |
-| 9 | `support_agents` | Support agent name, team and hire date |
-| 10 | `customers` | Customer personal details and the campaign they came from |
-| 11 | `customer_addresses` | Customer addresses linked to regions |
-| 12 | `subscriptions` | Customer subscriptions with plan, status and contract type |
-| 13 | `subscription_addons` | Add-ons taken under each subscription |
-| 14 | `usage_logs` | Monthly data, call and SMS usage |
-| 15 | `invoices` | Billing details with subtotal, discount, tax and total |
-| 16 | `invoice_items` | Line items inside each invoice |
-| 17 | `payments` | Payment amount, date, method and status |
-| 18 | `support_tickets` | Tickets raised by customers with satisfaction score |
-| 19 | `nps_feedback` | NPS survey scores and comments |
-| 20 | `churn_events` | Churn date and reason for each cancelled subscription |
+| 1 | regions | City, state and zone details |
+| 2 | marketing_campaigns | Campaign details and budget |
+| 3 | plans | Subscription plans and pricing |
+| 4 | addons | Add-on services and pricing |
+| 5 | discounts | Discount codes and validity |
+| 6 | payment_methods | Payment method details |
+| 7 | ticket_categories | Support ticket categories |
+| 8 | cancellation_reasons | Cancellation reasons |
+| 9 | support_agents | Support agent details |
+| 10 | customers | Customer information |
+| 11 | customer_addresses | Customer addresses linked to regions |
+| 12 | subscriptions | Customer subscription details |
+| 13 | subscription_addons | Subscription and add-on mapping |
+| 14 | usage_logs | Monthly usage information |
+| 15 | invoices | Customer billing details |
+| 16 | invoice_items | Invoice line items |
+| 17 | payments | Payment transactions |
+| 18 | support_tickets | Customer support tickets |
+| 19 | nps_feedback | Customer satisfaction feedback |
+| 20 | churn_events | Customer churn records |
 
----
+## Key Relationships
 
-## 🔗 Key Relationships
+- marketing_campaigns → customers
+- customers → customer_addresses
+- regions → customer_addresses
+- customers → subscriptions
+- plans → subscriptions
+- subscriptions → subscription_addons
+- addons → subscription_addons
+- subscriptions → usage_logs
+- subscriptions → invoices
+- discounts → invoices
+- invoices → invoice_items
+- invoices → payments
+- payment_methods → payments
+- customers → support_tickets
+- ticket_categories → support_tickets
+- support_agents → support_tickets
+- customers → nps_feedback
+- subscriptions → churn_events
+- customers → churn_events
+- cancellation_reasons → churn_events
 
-- `marketing_campaigns` → `customers`
-- `customers` → `customer_addresses`
-- `regions` → `customer_addresses`
-- `customers` → `subscriptions`
-- `plans` → `subscriptions`
-- `subscriptions` → `subscription_addons`
-- `addons` → `subscription_addons`
-- `subscriptions` → `usage_logs`
-- `subscriptions` → `invoices`
-- `discounts` → `invoices`
-- `invoices` → `invoice_items`
-- `invoices` → `payments`
-- `payment_methods` → `payments`
-- `customers` → `support_tickets`
-- `ticket_categories` → `support_tickets`
-- `support_agents` → `support_tickets`
-- `customers` → `nps_feedback`
-- `subscriptions` → `churn_events`
-- `customers` → `churn_events`
-- `cancellation_reasons` → `churn_events`
+The many-to-many relationship between subscriptions and add-ons is managed through the `subscription_addons` table.
 
-The many-to-many relationship between subscriptions and add-ons is handled using the `subscription_addons` table.
+## ER Diagram
 
----
+The ER diagram illustrates the database tables, primary keys, foreign keys and their relationships.
 
-## 🧩 ER Diagram
+## Technologies Used
 
-![ER Diagram](ER_Diagram.png)
+| Category | Technologies |
+|---|---|
+| Database | MySQL |
+| Query Language | SQL |
+| Programming Language | Python |
+| Data Analysis | Pandas, NumPy |
+| Database Connectivity | SQLAlchemy, PyMySQL |
+| Dashboard | Streamlit |
+| Interactive Charts | Plotly |
+| Data Visualization | Matplotlib, Seaborn |
+| Tools | Jupyter Notebook, MySQL Workbench |
+| Version Control | Git, GitHub |
 
----
+## Dataset
 
-## 🛠️ Technologies Used
+- 20 relational tables
+- 5,000 records per table
+- 100,000 records in total
 
-- **Database:** MySQL
-- **Query Language:** SQL
-- **Programming Language:** Python
-- **Libraries:** SQLAlchemy, PyMySQL, Pandas, Matplotlib, Seaborn
-- **Tools:** Jupyter Notebook, MySQL Workbench
-- **ER Diagram:** Graphviz / dbdiagram.io
-- **Version Control:** Git & GitHub
+The dataset is synthetic and generated for learning and analytical practice. It does not contain real customer information.
 
----
+## SQL Concepts Practiced
 
-## 📊 Dataset
-
-Each of the 20 tables has 5,000 rows of sample data (100,000 rows in total).
-
-The data is synthetic, generated by me for practice, so it is not real customer data.
-
----
-
-## 💡 SQL Concepts Practiced
-
-- `SELECT`, `WHERE`, `DISTINCT`, `ORDER BY`
-- `GROUP BY` and `HAVING`
-- Aggregate functions: `COUNT()`, `SUM()`, `AVG()`, `MIN()`, `MAX()`
-- `INNER JOIN`, `LEFT JOIN` and multiple table joins
+- SELECT, WHERE, DISTINCT, ORDER BY
+- GROUP BY and HAVING
+- Aggregate functions: COUNT(), SUM(), AVG(), MIN(), MAX()
+- INNER JOIN and LEFT JOIN
+- Multiple-table joins
 - Subqueries and CTEs
-- Window functions (`RANK`, `ROW_NUMBER`, `LAG`)
-- `CASE` statements
-- Date-based queries
+- Window functions: RANK(), ROW_NUMBER(), LAG()
+- CASE statements
+- Date-based analysis
 
----
+The project includes 73 SQL analytical queries.
 
-## 🔍 Example Queries
+## Python Integration
 
-1. What is the overall customer churn rate?
-2. What is the monthly churn trend?
-3. How much monthly revenue is generated?
-4. How much revenue is lost because of churn?
-5. Which plan has the highest churn?
-6. What are the most common cancellation reasons?
-7. Which customers bring the highest revenue?
-8. Which regions or zones have the highest churn?
-9. Do customers with more support tickets churn more?
-10. How do NPS scores differ for churned and active customers?
-11. Which marketing campaigns brought customers who stayed longer?
-12. How many payments failed and how much money is pending?
-13. Does contract type (monthly or yearly) affect churn?
-14. Do customers with low data usage churn more?
-15. Which add-ons are taken most often?
+The `churn_analysis.ipynb` notebook connects Python to MySQL using SQLAlchemy and PyMySQL.
 
----
+It uses Pandas to retrieve and analyze data and Matplotlib and Seaborn to visualize the results.
 
-## 🐍 Python Integration
+Analysis includes:
 
-The `churn_analysis.ipynb` notebook connects Python to the MySQL database using SQLAlchemy and PyMySQL, runs SQL queries (including multi-table JOINs) and plots the results with Matplotlib and Seaborn.
-
-**What it does:**
-- Connects to MySQL and reads data into Pandas DataFrames
-- Overall churn rate (55.9% of 5000 subscriptions)
+- Overall subscription churn analysis
 - Churn by contract type and plan tier
-- Cancellation reasons (JOIN of `churn_events` and `cancellation_reasons`)
-- Churn by zone (JOIN of 3 tables)
-- Monthly revenue from paid invoices
+- Cancellation reason analysis
+- Churn by geographical zone
+- Monthly revenue analysis
 
-**Results:**
-- Month-to-month contracts churn the most (~63%), two-year the least (~42%)
-- High-tier plans have the highest churn (~64%)
-- Top reasons: Competitor and Price
-- Churn is similar across zones (53% to 60%)
+## Interactive Streamlit Dashboard
 
----
+The project includes an interactive dashboard that connects directly to the MySQL database.
 
-## 📁 Repository Structure
+### Dashboard Features
+
+1. Business Overview – Total customers, churned customers, churn rate and total revenue.
+2. Monthly Revenue Trend – Monthly revenue analysis.
+3. Monthly Churn Trend – Monthly customer churn analysis.
+4. Subscription Status – Active, churned and switched subscriptions.
+5. Top 10 Cancellation Reasons – Most common cancellation reasons.
+6. Churn Rate by Region – Regional churn comparison.
+7. Payment Method Analysis – Payment count and amount by payment method.
+8. Revenue by Plan – Revenue generated by each subscription plan.
+9. Churn Rate by Plan – Churn comparison across subscription plans.
+10. Support Ticket Analysis – Support ticket status and satisfaction analysis.
+
+### Dashboard Navigation
+
+- Full Dashboard – Displays all dashboard sections on one page with sidebar navigation.
+- Single Section – Displays one selected dashboard section at a time.
+
+### Dashboard Technologies
+
+Python, Streamlit, Pandas, Plotly, SQLAlchemy, PyMySQL and MySQL.
+
+## Repository Structure
 
 ```text
 Customer-Churn-Revenue-Analytics/
@@ -163,34 +163,66 @@ Customer-Churn-Revenue-Analytics/
 ├── 02_insert_data.sql
 ├── 03_queries.sql
 ├── churn_analysis.ipynb
+├── app.py
 └── ER_Diagram.png
 ```
 
----
+## How to Run the Project
 
-## 🚀 How to Run the Project
+### 1. Database Setup
 
-1. Open MySQL Workbench or MySQL CLI.
-2. Run `01_create_tables.sql`. It creates the `project` database and all 20 tables.
-3. Run `02_insert_data.sql` to load the sample data.
-4. Run `03_queries.sql` to execute the queries.
-5. For the Python part, install the libraries and open the notebook:
-   ```bash
-   pip install pandas sqlalchemy pymysql matplotlib seaborn jupyter
-   python -m notebook
-   ```
-   Open `churn_analysis.ipynb`, set your MySQL password in the connection cell and run the cells.
+1. Open MySQL Workbench.
+2. Run `01_create_tables.sql`.
+3. Run `02_insert_data.sql`.
+4. Run `03_queries.sql` to execute the analytical queries.
 
----
+### 2. Python Notebook
 
-## 📌 Note
+Install the required libraries:
 
-All the data here is synthetic and only for learning and portfolio use.
+```bash
+pip install pandas sqlalchemy pymysql matplotlib seaborn jupyter
+```
 
----
+Run Jupyter Notebook:
 
-## 👨‍💻 Author
+```bash
+python -m notebook
+```
+
+Open `churn_analysis.ipynb`, configure your MySQL connection and execute the notebook cells.
+
+### 3. Streamlit Dashboard
+
+Install the dashboard libraries:
+
+```bash
+pip install streamlit pandas plotly sqlalchemy pymysql
+```
+
+Run the application from the project directory:
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local URL displayed in the terminal. Enter your MySQL password in the dashboard sidebar to connect to the database.
+
+## Project Outcomes
+
+- Designed a relational database with 20 interconnected tables.
+- Created and loaded 100,000 synthetic records.
+- Practiced 73 SQL analytical queries.
+- Connected MySQL with Python.
+- Performed customer churn and revenue analysis.
+- Developed an interactive dashboard with 10 analytical sections.
+
+## Note
+
+This project uses synthetic data and is intended for educational, analytical and portfolio purposes only.
+
+## Author
 
 **Thennarasu R**
 
-Database Design & Python Project
+Database Design | SQL Analytics | Python | Streamlit Dashboard
