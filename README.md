@@ -1,4 +1,4 @@
-# Telecom Subscription & Churn Tracking Database – MySQL & Python
+# Telecom Subscription & Churn Tracking System
 
 ## 📌 Project Overview
 
