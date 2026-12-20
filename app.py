@@ -1,9 +1,21 @@
 
+import os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
+
+DEMO_DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "telecom_demo.db")
+USE_SQLITE = os.path.exists(DEMO_DB)
+
+
+def month_expr(col):
+    # SQLite (demo) and MySQL (local) use different date functions
+    if USE_SQLITE:
+        return f"strftime('%Y-%m', {col})"
+    return f"DATE_FORMAT({col}, '%Y-%m')"
+
 
 st.set_page_config(
     page_title="Telecom Analytics Dashboard",
@@ -69,10 +81,12 @@ st.markdown("---")
 st.sidebar.title("Telecom Analytics")
 st.sidebar.markdown("---")
 
-password = st.sidebar.text_input(
-    "MySQL Password",
-    type="password"
-)
+password = None
+if not USE_SQLITE:
+    password = st.sidebar.text_input(
+        "MySQL Password",
+        type="password"
+    )
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("Dashboard Display")
@@ -129,21 +143,24 @@ else:
 st.sidebar.markdown("---")
 st.sidebar.caption("Python | MySQL | Streamlit | Plotly")
 
-if not password:
+if not USE_SQLITE and not password:
     st.info("Enter your MySQL password in the sidebar to connect.")
     st.stop()
 
 try:
-    engine = create_engine(
-        URL.create(
-            "mysql+pymysql",
-            username="root",
-            password=password,
-            host="localhost",
-            port=3306,
-            database="project"
+    if USE_SQLITE:
+        engine = create_engine(f"sqlite:///{DEMO_DB}")
+    else:
+        engine = create_engine(
+            URL.create(
+                "mysql+pymysql",
+                username="root",
+                password=password,
+                host="localhost",
+                port=3306,
+                database="project"
+            )
         )
-    )
 
     with engine.connect() as connection:
 
@@ -167,9 +184,9 @@ try:
         ).scalar()
 
         monthly_revenue = pd.read_sql(
-            text("""
+            text(f"""
                 SELECT
-                    DATE_FORMAT(invoice_date, '%Y-%m') AS month,
+                    {month_expr('invoice_date')} AS month,
                     SUM(total_amount) AS revenue
                 FROM invoices
                 GROUP BY month
@@ -179,9 +196,9 @@ try:
         )
 
         monthly_churn = pd.read_sql(
-            text("""
+            text(f"""
                 SELECT
-                    DATE_FORMAT(churn_date, '%Y-%m') AS month,
+                    {month_expr('churn_date')} AS month,
                     COUNT(DISTINCT customer_id) AS churned_customers
                 FROM churn_events
                 GROUP BY month
@@ -316,7 +333,10 @@ try:
         if total_customers else 0
     )
 
-    st.sidebar.success("MySQL Connected Successfully")
+    if USE_SQLITE:
+        st.sidebar.info("Demo mode: SQLite snapshot of the MySQL database")
+    else:
+        st.sidebar.success("MySQL Connected Successfully")
 
     def show_line(data, x, y, color, labels=None):
         fig = px.line(
@@ -338,7 +358,7 @@ try:
             margin=dict(l=20, r=20, t=30, b=20)
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     def show_bar(
         data, x, y,
@@ -372,7 +392,7 @@ try:
         if color and not scale:
             fig.update_layout(showlegend=False)
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     def show_section(section_name):
         return (
@@ -603,7 +623,7 @@ try:
         st.dataframe(
             support_analysis,
             hide_index=True,
-            use_container_width=True
+            width="stretch"
         )
 
     st.markdown("---")
