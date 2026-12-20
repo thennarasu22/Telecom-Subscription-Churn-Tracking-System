@@ -1,5 +1,7 @@
 # Telecom Subscription & Churn Tracking System
 
+**🔗 Live Demo:** [Open Dashboard](https://telecom-subscription-churn-tracking-system-zsnzbdpmvna8vsecvqz.streamlit.app/)
+
 ## Project Overview
 
 This project is a telecom-style subscription management and customer churn analytics system developed using MySQL and Python.
